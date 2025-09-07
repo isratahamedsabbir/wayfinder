@@ -44,19 +44,19 @@
 					<div class="col-lg-12">
 						<div class="form-group">
 						  <label class="form-control-label">Name: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="name" value="{{ $contact->name }}">
+						  <input class="form-control" type="text" name="name" value="{{ $contact->name ?? '' }}">
 						</div>
 					</div><!-- col-12 -->
 					<div class="col-lg-6">
 						<div class="form-group">
 						  <label class="form-control-label">First Title: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="first_title" value="{{ $contact->first_title }}">
+						  <input class="form-control" type="text" name="first_title" value="{{ $contact->first_title ?? '' }}">
 						</div>
 					</div><!-- col-6 -->
 					<div class="col-lg-6">
 						<div class="form-group">
 						  <label class="form-control-label">Last Title: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="last_title" value="{{ $contact->last_title }}">
+						  <input class="form-control" type="text" name="last_title" value="{{ $contact->last_title ?? '' }}">
 						</div>
 					</div><!-- col-6 -->
 					<div class="col-lg-7">
@@ -68,19 +68,21 @@
 					</div><!-- col-7 -->
 					<div class="col-lg-5">
 						<div class="form-group text-center">
-						  <a href="{{ url('uploads/'.$contact->bg_img) }}" ><img src="{{ asset('uploads/'.$contact->bg_img) }}" style="width:80px;height:80px;" alt="{{ $contact->bg_img }}"/></a>
+						  <a href="{{ $contact && $contact->bg_img ? url('uploads/'.$contact->bg_img) :'#' }}" > 
+							<img src="{{ $contact && $contact->bg_img ? asset('uploads/'.$contact->bg_img) : asset('default/no-image.webp') }}" 
+							style="width:80px;height:80px;" alt="{{ $contact->bg_img ?? 'No Icon' }}"/></a>
 						</div>
 					</div><!-- col-5 -->
 					<div class="col-lg-12">
 						<div class="form-group">
 						  <label class="form-control-label">Description: <span class="tx-danger">*</span></label>
-						  <textarea id="editor" class="form-control" name="description">{{ $contact->description }}</textarea>
+						  <textarea id="editor" class="form-control" name="description">{{ $contact->description ?? '' }}</textarea>
 						</div>
 					</div><!-- col-12 -->
 					<div class="col-lg-12">
 						<div class="form-group">
 						  <label class="form-control-label">List: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="list" value="{{ $contact->list }}">
+						  <input class="form-control" type="text" name="list" value="{{ $contact->list ?? '' }}">
 						  <small>write your list, write your list</small>
 						</div>
 					</div><!-- col-12 -->
@@ -96,7 +98,8 @@
     <!-- ########## END: MAIN PANEL ########## -->
 @endsection
 @section('script')
-<script src="https://cdn.ckeditor.com/4.12.1/standard/ckeditor.js"></script>
+{{--  <script src="https://cdn.ckeditor.com/4.12.1/standard/ckeditor.js"></script>  --}}
+<script src="https://cdn.ckeditor.com/ckeditor5/38.0.0/classic/ckeditor.js"></script>
 <script type="text/javascript">
 function editor(id){
 	CKEDITOR.replace(id, {

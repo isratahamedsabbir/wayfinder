@@ -1,6 +1,6 @@
 <style>
 .bg-registration{
-	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url({{ asset('uploads/'.$contact->bg_img) }}), no-repeat center center;
+	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url({{ asset('uploads/'. ($contact->bg_img ?? 'bg.jpeg')) }}), no-repeat center center;
   	background-size: cover;
 }
 </style>
@@ -10,13 +10,13 @@
 		<div class="row align-items-center">
 			<div class="col-lg-7 mb-5 mb-lg-0">
 				<div class="mb-4">
-					<h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">{{ $contact->name }}</h6>
-					<h1 class="text-white">{{ $contact->first_title }}<span class="text-primary"> {{ $contact->last_title }}</span></h1>
+					<h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">{{ $contact?->name ?? '' }}</h6>
+					<h1 class="text-white">{{ $contact?->first_title ?? '' }}<span class="text-primary"> {{ $contact?->last_title ?? '' }}</span></h1>
 				</div>
-				<span class="text-white">{{ $contact->description }}</span>
+				<span class="text-white">{{ $contact?->description ?? '' }}</span>
 				<ul class="list-inline text-white m-0">
 				@php
-					$contact_array = explode(", ", $contact->list);
+					$contact_array = explode(", ", $contact?->list ?? '');
 				@endphp
 				@foreach($contact_array as $contact_value)
 					<li class="py-2"><i class="fa fa-check text-primary mr-3"></i>{{$contact_value}}</li>

@@ -9,7 +9,7 @@
 				<div class="card-body rounded-bottom p-4">
 					<ul class="list-inline m-0">
 						@php
-							$mobile_array = explode(", ", $setting->mobile);
+							$mobile_array = explode(", ", $setting->mobile ?? '');
 						@endphp
 						@foreach($mobile_array as $mobile_value)
 							<li class="py-2"><i class="fa fa-check text-danger mr-3"></i> {{ $mobile_value }}</li>

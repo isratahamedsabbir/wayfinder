@@ -4,26 +4,26 @@
     <meta name="twitter:site" content="@themepixels">
     <meta name="twitter:creator" content="@themepixels">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $setting->title }}">
-    <meta name="twitter:description" content="{!!$setting->description!!}">
-    <meta name="twitter:image" content="{{asset('uploads/'.$setting->icon)}}">
+    <meta name="twitter:title" content="{{ $setting->title ?? '' }}">
+    <meta name="twitter:description" content="{{$setting->description ?? ''}}">
+    <meta name="twitter:image" content="{{$setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp')}}">
     <!-- Facebook -->
     <meta property="og:url" content="http://themepixels.me/starlight">
-    <meta property="og:title" content="{{ $setting->title }}">
-    <meta property="og:description" content="{!!$setting->description!!}">
-    <meta property="og:image" content="{{asset('uploads/'.$setting->icon)}}">
-    <meta property="og:image:secure_url" content="{{asset('uploads/'.$setting->icon)}}">
+    <meta property="og:title" content="{{ $setting->title ?? ''}}">
+    <meta property="og:description" content="{!!$setting->description ?? ''!!}">
+    <meta property="og:image" content="{{$setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp')}}">
+    <meta property="og:image:secure_url" content="{{$setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp')}}">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="600">
     <!-- Meta -->
-    <meta content="" name="{{ $setting->keywords }}">
-    <meta content="" name="{!!$setting->description!!}">
+    <meta content="" name="{{ $setting->keywords ?? '' }}">
+    <meta content="" name="{!!$setting->description ?? ''!!}">
     <meta name="author" content="ThemePixels">
 
     <!-- Favicon -->
-    <link href="{{asset('uploads/'.$setting->icon)}}" rel="icon">
-    <title>{{ $setting->title }}</title>
+    <link href="{{$setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp')}}" rel="icon">
+    <title>{{ $setting->title ?? '' }}</title>
 @endsection
 @section('content')
 @include('traveler/inc/carousel')
@@ -43,7 +43,7 @@
 				<div class="service-item bg-white text-center mb-2 py-5 px-4">
 					<i class="<?php echo $service_value->icon; ?> mx-auto mb-4"></i>
 					<h5 class="mb-2">{{ $service_value->name }}</h5>
-					<p class="m-0">{{ $service_value->title }}</p>
+					<p class="m-0">{{ $service_value->title  }}</p>
 				</div>
 			</div>
 		@endforeach	
@@ -118,7 +118,7 @@
 								<span class="text-primary px-2">|</span>
 								<a class="text-primary text-uppercase text-decoration-none" href="">{{ $membership_value->code }}</a>
 							</div>
-							<a class="h5 m-0 text-decoration-none" href="">{{ $membership_value->title }}</a>
+							<a class="h5 m-0 text-decoration-none" href="">{{ $membership_value->title  }}</a>
 						</div>
 					</div>
 				</div>

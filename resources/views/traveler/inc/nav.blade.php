@@ -5,8 +5,8 @@
 			<div class="col-lg-6 text-center text-lg-left mb-2 mb-lg-0">
 				<div class="d-inline-flex align-items-center">
 					@php
-						$email_array = explode(", ", $setting->email);
-						$mobile_array = explode(", ", $setting->mobile);
+						$email_array = explode(", ", $setting->email ?? '');
+						$mobile_array = explode(", ", $setting->mobile ?? '');
 					@endphp
 					<p><i class="fa fa-envelope mr-2"> {{ $email_array[0] }}</i></p>
 					<p class="text-body px-3">|</p>
@@ -15,19 +15,19 @@
 			</div>
 			<div class="col-lg-6 text-center text-lg-right">
 				<div class="d-inline-flex align-items-center">
-					<a class="text-primary px-3" href="{{ $setting->facebook }}">
+					<a class="text-primary px-3" href="{{ $setting->facebook ?? '' }}">
 						<i class="fab fa-facebook-f"></i>
 					</a>
-					<a class="text-primary px-3" href="{{ $setting->twitter }}">
+					<a class="text-primary px-3" href="{{ $setting->twitter ?? '' }}">
 						<i class="fab fa-twitter"></i>
 					</a>
-					<a class="text-primary px-3" href="{{ $setting->linkedin }}">
+					<a class="text-primary px-3" href="{{ $setting->linkedin ?? '' }}">
 						<i class="fab fa-linkedin-in"></i>
 					</a>
-					<a class="text-primary px-3" href="{{ $setting->instagram }}">
+					<a class="text-primary px-3" href="{{ $setting->instagram ?? '' }}">
 						<i class="fab fa-instagram"></i>
 					</a>
-					<a class="text-primary pl-3" href="{{ $setting->youtube }}">
+					<a class="text-primary pl-3" href="{{ $setting->youtube ?? '' }}">
 						<i class="fab fa-youtube"></i>
 					</a>
 					<a class="text-primary pl-3" href="{{ url('language/en') }}">EN</a>
@@ -47,7 +47,7 @@
 	<div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
 		<nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
 			<a href="#" class="navbar-brand">
-				<img src="{{ asset('uploads/'.$setting->icon) }}" style="width:80px;height:80px;"/>
+				<img src="{{ $setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp') }}" style="width:80px;height:80px;"/>
 			</a>
 			<button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
 				<span class="navbar-toggler-icon"></span>

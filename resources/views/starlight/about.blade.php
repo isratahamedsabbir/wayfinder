@@ -50,19 +50,22 @@
 					</div><!-- col-7 -->
 					<div class="col-lg-5">
 						<div class="form-group text-center">
-						  <a href="{{ url('uploads/'.$about->main_img) }}" ><img src="{{ asset('uploads/'.$about->main_img) }}" style="width:80px;height:80px;" alt="{{ $about->main_img }}"/></a>
+						  	<a href="{{ $about && $about->main_img ? url('uploads/'.$about->main_img) : '#' }}" >
+								<img src="{{ $about && $about->main_img ? asset('uploads/'.$about->main_img): asset('default/no-image.webp') }}"
+								style="width:80px;height:80px;" alt="{{ $about->main_img ?? 'No Icon' }}"/>
+							</a>
 						</div>
 					</div><!-- col-5 -->
 					<div class="col-lg-12">
 						<div class="form-group">
 						  <label class="form-control-label">Title: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="title" value="{{ $about->title }}">
+						  <input class="form-control" type="text" name="title" value="{{ $about->title ?? '' }}">
 						</div>
 					</div><!-- col-12 -->
 					<div class="col-lg-12">
 						<div class="form-group">
 						  <label class="form-control-label">Description: <span class="tx-danger">*</span></label>
-						  <textarea id="editor" class="form-control" name="description">{{ $about->description }}</textarea>
+						  <textarea id="editor" class="form-control" name="description">{{ $about->description ?? '' }}</textarea>
 						</div>
 					</div><!-- col-12 -->
 					<div class="col-lg-7">
@@ -74,7 +77,10 @@
 					</div><!-- col-7 -->
 					<div class="col-lg-5">
 						<div class="form-group text-center">
-						  <a href="{{ url('uploads/'.$about->left_img) }}" ><img src="{{ asset('uploads/'.$about->left_img) }}" style="width:80px;height:80px;" alt="{{ $about->left_img }}"/></a>
+						  	<a href="{{ $about && $about->left_img ? url('uploads/'.$about->left_img) : '#' }}" >
+								<img src="{{ $about && $about->left_img ? asset('uploads/'.$about->left_img): asset('default/no-image.webp') }}" 
+								style="width:80px;height:80px;" alt="{{ $about->left_img ?? 'No Icon' }}"/>
+							</a>
 						</div>
 					</div><!-- col-5 -->
 					<div class="col-lg-7">
@@ -86,7 +92,10 @@
 					</div><!-- col-7 -->
 					<div class="col-lg-5">
 						<div class="form-group text-center">
-						  <a href="{{ url('uploads/'.$about->right_img) }}" ><img src="{{ asset('uploads/'.$about->right_img) }}" style="width:80px;height:80px;" alt="{{ $about->right_img }}"/></a>
+						  	<a href="{{ $about && $about->right_img ? url('uploads/'.$about->right_img) : '#' }}" >
+								<img src="{{ $about && $about->right_img ? asset('uploads/'.$about->right_img): asset('default/no-image.webp') }}" 
+								style="width:80px;height:80px;" alt="{{ $about->right_img ?? 'No Icon' }}"/>
+							</a>
 						</div>
 					</div><!-- col-5 -->
 				</div><!-- row -->
@@ -98,19 +107,19 @@
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">Name: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="one_name" value="{{ $about->one_name }}">
+						  <input class="form-control" type="text" name="one_name" value="{{ $about->one_name ?? '' }}">
 						</div>
 					</div>
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">Title: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="one_title" value="{{ $about->one_title }}">
+						  <input class="form-control" type="text" name="one_title" value="{{ $about->one_title ?? '' }}">
 						</div>
 					</div>
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">icon: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="one_icon" value="{{ $about->one_icon }}">
+						  <input class="form-control" type="text" name="one_icon" value="{{ $about->one_icon ?? '' }}">
 						</div>
 					</div>
 				</div>
@@ -122,19 +131,19 @@
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">Name: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="two_name" value="{{ $about->two_name }}">
+						  <input class="form-control" type="text" name="two_name" value="{{ $about->two_name ?? '' }}">
 						</div>
 					</div>
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">Title: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="two_title" value="{{ $about->two_title }}">
+						  <input class="form-control" type="text" name="two_title" value="{{ $about->two_title ?? '' }}">
 						</div>
 					</div>
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">Icon: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="two_icon" value="{{ $about->two_icon }}">
+						  <input class="form-control" type="text" name="two_icon" value="{{ $about->two_icon ?? '' }}">
 						</div>
 					</div>
 				</div>
@@ -146,19 +155,19 @@
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">Name: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="three_name" value="{{ $about->three_name }}">
+						  <input class="form-control" type="text" name="three_name" value="{{ $about->three_name ?? '' }}">
 						</div>
 					</div>
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">Title: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="three_title" value="{{ $about->three_title }}">
+						  <input class="form-control" type="text" name="three_title" value="{{ $about->three_title ?? '' }}">
 						</div>
 					</div>
 					<div class="col-lg-4">
 						<div class="form-group">
 						  <label class="form-control-label">Icon: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="three_icon" value="{{ $about->three_icon }}">
+						  <input class="form-control" type="text" name="three_icon" value="{{ $about->three_icon ?? '' }}">
 						</div>
 					</div>
 				</div>
@@ -174,7 +183,8 @@
     <!-- ########## END: MAIN PANEL ########## -->
 @endsection
 @section('script')
-<script src="https://cdn.ckeditor.com/4.12.1/standard/ckeditor.js"></script>
+{{--  <script src="https://cdn.ckeditor.com/4.12.1/standard/ckeditor.js"></script>  --}}
+ <script src="https://cdn.ckeditor.com/ckeditor5/38.0.0/classic/ckeditor.js"></script>
 <script type="text/javascript">
 function editor(id){
 	CKEDITOR.replace(id, {

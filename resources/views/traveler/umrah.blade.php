@@ -4,26 +4,26 @@
     <meta name="twitter:site" content="@themepixels">
     <meta name="twitter:creator" content="@themepixels">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $setting->title }}">
-    <meta name="twitter:description" content="{!!$setting->description!!}">
-    <meta name="twitter:image" content="{{asset('uploads/'.$setting->icon)}}">
+    <meta name="twitter:title" content="{{ $setting->title ?? '' }}">
+    <meta name="twitter:description" content="{!!$setting->description ?? ''!!}">
+    <meta name="twitter:image" content="{{$setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp')}}">
     <!-- Facebook -->
     <meta property="og:url" content="http://themepixels.me/starlight">
-    <meta property="og:title" content="{{ $setting->title }}">
-    <meta property="og:description" content="{!!$setting->description!!}">
-    <meta property="og:image" content="{{asset('uploads/'.$setting->icon)}}">
-    <meta property="og:image:secure_url" content="{{asset('uploads/'.$setting->icon)}}">
+    <meta property="og:title" content="{{ $setting->title ?? '' }}">
+    <meta property="og:description" content="{!!$setting->description ?? ''!!}">
+    <meta property="og:image" content="{{$setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp')}}">
+    <meta property="og:image:secure_url" content="{{$setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp')}}">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="600">
     <!-- Meta -->
-    <meta content="" name="{{ $setting->keywords }}">
-    <meta content="" name="{!!$setting->description!!}">
+    <meta content="" name="{{ $setting->keywords ?? '' }}">
+    <meta content="" name="{!!$setting->description ?? ''!!}">
     <meta name="author" content="ThemePixels">
 
     <!-- Favicon -->
-    <link href="{{asset('uploads/'.$setting->icon)}}" rel="icon">
-    <title>{{ $setting->title }}</title>
+    <link href="{{$setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp')}}" rel="icon">
+    <title>{{ $setting->title ?? '' }}</title>
 @endsection
 @section('style')
 <link href='https://fonts.googleapis.com/css?family=Lato' rel='stylesheet' type='text/css'>
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="{{ asset('simple calendar jquery/css/demo.css' ) }}">
 <style>
 .bg-registration{
-	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url({{ asset('uploads/'.$umrah->bg_img) }}), no-repeat center center;
+	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url({{ $umrah && $umrah->bg_img ? asset('uploads/'.$umrah->bg_img) : asset('default/no-image.webp') }}), no-repeat center center;
   	background-size: cover;
 }
 </style>
@@ -48,14 +48,14 @@
 		<div class="row align-items-center">
 			<div class="col-lg-7 mb-5 mb-lg-0">
 				<div class="mb-4">
-					<h1 class="text-white">Umrah<span class="text-primary"> {{ $umrah->title }}</span></h1>
+					<h1 class="text-white">Umrah<span class="text-primary"> {{ $umrah->title ?? '' }}</span></h1>
 				</div>
-				<span class="text-white">{!!$umrah->description!!}</span>
+				<span class="text-white">{!!$umrah->description ?? ''!!}</span>
 			</div>
 			<div class="col-lg-5">
 				<div class="card border-0">
 					<div class="card-body rounded-bottom bg-white p-5">
-						<img src="{{ asset('uploads/'.$umrah->thumb) }}" style="width:100%;"/>
+						<img src="{{ $umrah && $umrah->thumb ? asset('uploads/'.$umrah->thumb) : asset('default/no-image.webp') }}" style="width:100%;"/>
 						<div id="container" class="calendar-container"></div>
 					</div>
 				</div>

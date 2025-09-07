@@ -44,13 +44,13 @@
 				  <div class="col-lg-6">
 					<div class="form-group">
 					  <label class="form-control-label">First Name: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="first_name" value="{{ $setting->first_name }}">
+					  <input class="form-control" type="text" name="first_name" value="{{ $setting->first_name ?? '' }}">
 					</div>
 				  </div><!-- col-6 -->
 				  <div class="col-lg-6">
 					<div class="form-group">
 					  <label class="form-control-label">Last Name: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="last_name" value="{{ $setting->last_name }}">
+					  <input class="form-control" type="text" name="last_name" value="{{ $setting->last_name ?? '' }}">
 					</div>
 				  </div><!-- col-6 -->
 				  <div class="col-lg-7">
@@ -62,82 +62,85 @@
 				  </div><!-- col-7 -->
 				  <div class="col-lg-5">
 					<div class="form-group text-center">
-					  <a href="{{ url('uploads/'.$setting->icon) }}" ><img src="{{ asset('uploads/'.$setting->icon) }}" style="width:80px;height:80px;" alt="{{ $setting->icon }}"/></a>
+					  	<a href="{{ $setting && $setting->icon ? url('uploads/'.$setting->icon) : '#' }}">
+							<img src="{{ $setting && $setting->icon ? asset('uploads/'.$setting->icon) : asset('default/no-image.webp') }}" 
+								style="width:80px;height:80px;" alt="{{ $setting->icon ?? 'No Icon' }}">
+						</a>
 					</div>
 				  </div><!-- col-5 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Title: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="title" value="{{ $setting->title }}">
+					  <input class="form-control" type="text" name="title" value="{{ $setting->title ?? '' }}">
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Author: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="author" value="{{ $setting->author }}">
+					  <input class="form-control" type="text" name="author" value="{{ $setting->author ?? '' }}">
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Keywords: <span class="tx-danger">*</span></label>
-					  <textarea class="form-control" name="keywords">{{ $setting->keywords }}</textarea>
+					  <textarea class="form-control" name="keywords">{{ $setting->keywords ?? '' }}</textarea>
 					  <small>gmail, google, facebook</small>
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Description: <span class="tx-danger">*</span></label>
-					  <textarea class="form-control" name="description">{{ $setting->description }}</textarea>
+					  <textarea class="form-control" name="description">{{ $setting->description ?? '' }}</textarea>
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Email: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="email" value="{{ $setting->email }}">
+					  <input class="form-control" type="text" name="email" value="{{ $setting->email ?? '' }}">
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Mobile: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="mobile" value="{{ $setting->mobile }}">
+					  <input class="form-control" type="text" name="mobile" value="{{ $setting->mobile ?? '' }}">
 					  <small>0171</small>
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Address: <span class="tx-danger">*</span></label>
-					  <textarea class="form-control" name="address">{{ $setting->address }}</textarea>
+					  <textarea class="form-control" name="address">{{ $setting->address ?? '' }}</textarea>
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Facebook: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="facebook" value="{{ $setting->facebook }}">
+					  <input class="form-control" type="text" name="facebook" value="{{ $setting->facebook ?? '' }}">
 						<small>https://www.facebook.com/</small>
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Twitter: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="twitter" value="{{ $setting->twitter }}">
+					  <input class="form-control" type="text" name="twitter" value="{{ $setting->twitter ?? '' }}">
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">LinkedIn: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="linkedin" value="{{ $setting->linkedin }}">
+					  <input class="form-control" type="text" name="linkedin" value="{{ $setting->linkedin ?? '' }}">
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Instagram: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="instagram" value="{{ $setting->instagram }}">
+					  <input class="form-control" type="text" name="instagram" value="{{ $setting->instagram ?? '' }}">
 					</div>
 				  </div><!-- col-12 -->
 				  <div class="col-lg-12">
 					<div class="form-group">
 					  <label class="form-control-label">Youtube: <span class="tx-danger">*</span></label>
-					  <input class="form-control" type="text" name="youtube" value="{{ $setting->youtube }}">
+					  <input class="form-control" type="text" name="youtube" value="{{ $setting->youtube ?? '' }}">
 					</div>
 				  </div><!-- col-12 -->
 				</div><!-- row -->

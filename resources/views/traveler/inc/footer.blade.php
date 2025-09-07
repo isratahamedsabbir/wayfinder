@@ -1,16 +1,16 @@
  <!-- Footer Start -->
 <div class="container-fluid bg-dark text-white-50 py-5 px-sm-3 px-lg-5" style="margin-top: 90px;">
 	<div class="text-center">
-		<a href="#" class="navbar-brand"><h1 class="text-primary"><span class="text-white">{{ $setting->first_name }}</span>{{ $setting->last_name }}</h1></a>
+		<a href="#" class="navbar-brand"><h1 class="text-primary"><span class="text-white">{{ $setting->first_name ?? '' }}</span>{{ $setting->last_name ?? '' }}</h1></a>
 	</div>
 	<div class="row pt-5">
 		<div class="col-lg-3 col-md-6 mb-5">
 			<h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">About</h5>
-			<p>{{ $setting->description }}</p>
+			<p>{{ $setting->description ?? '' }}</p>
 			<h6 class="text-white text-uppercase mt-4 mb-3" style="letter-spacing: 5px;">Follow Us</h6>
 			<div class="d-flex justify-content-start">
 				<a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-twitter"></i></a>
-				<a class="btn btn-outline-primary btn-square mr-2" href="{{ $setting->facebook }}"><i class="fab fa-facebook-f"></i></a>
+				<a class="btn btn-outline-primary btn-square mr-2" href="{{ $setting->facebook ?? '' }}"><i class="fab fa-facebook-f"></i></a>
 				<a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-linkedin-in"></i></a>
 				<a class="btn btn-outline-primary btn-square" href="#"><i class="fab fa-instagram"></i></a>
 			</div>
@@ -36,10 +36,10 @@
 		</div>
 		<div class="col-lg-3 col-md-6 mb-5">
 			<h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">Contact Us</h5>
-			<p><i class="fa fa-map-marker-alt mr-2"></i>{{ $setting->address }}</p>
+			<p><i class="fa fa-map-marker-alt mr-2"></i>{{ $setting->address ?? '' }}</p>
 			@php
-				$email_array = explode(", ", $setting->email);
-				$mobile_array = explode(", ", $setting->mobile);
+				$email_array = explode(", ", $setting->email ?? '');
+				$mobile_array = explode(", ", $setting->mobile ?? '');
 			@endphp
 			@foreach($email_array as $email_value)
 				<p><i class="fa fa-box mr-2"></i> {{ $email_value }}</p>

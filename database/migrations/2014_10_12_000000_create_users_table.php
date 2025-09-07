@@ -21,10 +21,10 @@ class CreateUsersTable extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->integer('role')->default(0);
-            $table->string('photo')->default(null);
-            $table->longText('desctiption')->default(null);
-            $table->string('question')->default(null);
-            $table->string('answer')->default(null);
+            $table->string('photo')->nullable();
+            $table->longText('desctiption')->nullable();
+            $table->string('question')->nullable();
+            $table->string('answer')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

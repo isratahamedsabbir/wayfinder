@@ -44,7 +44,7 @@
 					<div class="col-lg-12">
 						<div class="form-group">
 						  <label class="form-control-label">Title: <span class="tx-danger">*</span></label>
-						  <input class="form-control" type="text" name="title" value="{{ $umrah->title }}">
+						  <input class="form-control" type="text" name="title" value="{{ $umrah->title ?? '' }}">
 						</div>
 					</div><!-- col-12 -->
 					<div class="col-lg-7">
@@ -56,7 +56,10 @@
 					</div><!-- col-7 -->
 					<div class="col-lg-5">
 						<div class="form-group text-center">
-						  <a href="{{ url('uploads/'.$umrah->thumb) }}" ><img src="{{ asset('uploads/'.$umrah->thumb) }}" style="width:80px;height:80px;" alt="{{ $umrah->thumb }}"/></a>
+						  	<a href="{{ $umrah && $umrah->thumb ? url('uploads/'.$umrah->thumb) :'#' }}" >
+								<img src="{{ $umrah && $umrah->thumb ? asset('uploads/'.$umrah->thumb): asset('default/no-image.webp') }}"  }}" 
+								style="width:80px;height:80px;" alt="{{ $umrah->thumb ?? 'No Icon' }}"/>
+							</a>
 						</div>
 					</div><!-- col-5 -->
 					<div class="col-lg-7">
@@ -68,13 +71,16 @@
 					</div><!-- col-7 -->
 					<div class="col-lg-5">
 						<div class="form-group text-center">
-						  <a href="{{ url('uploads/'.$umrah->bg_img) }}" ><img src="{{ asset('uploads/'.$umrah->bg_img) }}" style="width:80px;height:80px;" alt="{{ $umrah->bg_img }}"/></a>
+						  	<a href="{{ $umrah && $umrah->bg_img ? url('uploads/'.$umrah->bg_img) :'#' }}" >
+								<img src="{{ $umrah && $umrah->bg_img ? asset('uploads/'.$umrah->bg_img): asset('default/no-image.webp') }}"  }}"
+							 	style="width:80px;height:80px;" alt="{{ $umrah->bg_img ?? 'No Icon' }}"/>
+							</a>
 						</div>
 					</div><!-- col-5 -->
 					<div class="col-lg-12">
 						<div class="form-group">
 						  <label class="form-control-label">Description: <span class="tx-danger">*</span></label>
-						  <textarea id="editor" class="form-control" name="description">{{ $umrah->description }}</textarea>
+						  <textarea id="editor" class="form-control" name="description">{{ $umrah->description ?? '' }}</textarea>
 						</div>
 					</div><!-- col-12 -->
 				<div class="form-layout-footer">
@@ -89,7 +95,8 @@
     <!-- ########## END: MAIN PANEL ########## -->
 @endsection
 @section('script')
-<script src="https://cdn.ckeditor.com/4.12.1/standard/ckeditor.js"></script>
+{{--  <script src="https://cdn.ckeditor.com/4.12.1/standard/ckeditor.js"></script>  --}}
+<script src="https://cdn.ckeditor.com/ckeditor5/38.0.0/classic/ckeditor.js"></script>
 <script type="text/javascript">
 function editor(id){
 	CKEDITOR.replace(id, {
